@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import styled from "styled-components";
 import { theme } from "@/lib/theme";
+import { trackBookingClick } from "@/lib/analytics";
 
 const FooterWrapper = styled.footer`
   background: ${theme.colors.background.dark};
@@ -42,6 +43,11 @@ const FooterSection = styled.div`
 
   a:hover {
     color: ${theme.colors.primary.main};
+  }
+
+  a:focus-visible {
+    outline: 3px solid ${theme.colors.primary.main};
+    outline-offset: 4px;
   }
 `;
 
@@ -101,6 +107,12 @@ const FooterBottom = styled.div`
   p {
     margin: 0.5rem 0;
   }
+
+  a {
+    color: ${theme.colors.primary.main};
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 `;
 
 export default function Footer() {
@@ -110,29 +122,33 @@ export default function Footer() {
         <FooterSection>
           <h3>Hooked on Tails</h3>
           <p>
-            Experience the best of Louisiana fishing with Captain John Styron -
-            both day and night adventures available.
+            Night bowfishing near New Orleans and daytime fishing around
+            Hopedale and Lake Borgne with Captain John Styron.
           </p>
-          {/* <p style={{ marginTop: "1rem" }}>
-            <strong>Licensed & Insured</strong>
-          </p> */}
         </FooterSection>
 
         <FooterSection>
           <h3>Contact Information</h3>
-          <ContactLink href="tel:+15046280232">
+          <ContactLink
+            href="tel:+15046280232"
+            onClick={() => trackBookingClick({ action: "phone", source: "footer-contact" })}
+          >
             <span>504-628-0232</span>
           </ContactLink>
-          <ContactLink href="mailto:johnstyron62@gmail.com">
+          <ContactLink
+            href="mailto:johnstyron62@gmail.com"
+            onClick={() => trackBookingClick({ action: "email", source: "footer-contact" })}
+          >
             <span>johnstyron62@gmail.com</span>
           </ContactLink>
         </FooterSection>
 
         <FooterSection>
           <h3>Our Experiences</h3>
-          <Link href="/rod-and-reel">Rod & Reel Fishing</Link>
-          <Link href="/bowfishing">Night Bowfishing</Link>
-          <Link href="/rod-and-reel">Red Snapper Fishing</Link>
+          <Link href="/rod-and-reel#inshore">Inshore Fishing Charters</Link>
+          <Link href="/bowfishing">New Orleans Bowfishing</Link>
+          <Link href="/rod-and-reel#offshore">Seasonal Red Snapper Charters</Link>
+          <Link href="/faq">Trip Planning & FAQs</Link>
         </FooterSection>
 
         <FooterSection>
@@ -185,11 +201,9 @@ export default function Footer() {
       </FooterContent>
 
       <FooterBottom>
-        <p>&copy; 2025 Hooked on Tails. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Hooked on Tails. All rights reserved.</p>
         <p>Captain John Styron | New Orleans, Louisiana</p>
-        {/* <p style={{ fontSize: "0.9rem", marginTop: "1rem" }}>
-          Louisiana Charter Fishing License #12345
-        </p> */}
+        <p><Link href="/privacy">Privacy information</Link></p>
       </FooterBottom>
     </FooterWrapper>
   );

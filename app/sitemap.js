@@ -2,11 +2,12 @@ export default function sitemap() {
   const baseUrl = 'https://hookedontailsbowfishing.com'
   const siteLastModified = '2026-05-13'
   const bookingImprovementsLastModified = '2026-11-16'
+  const charterImprovementsLastModified = '2026-12-02'
 
   return [
     {
       url: baseUrl,
-      lastModified: bookingImprovementsLastModified,
+      lastModified: charterImprovementsLastModified,
       changeFrequency: 'monthly',
       priority: 1,
     },
@@ -18,7 +19,7 @@ export default function sitemap() {
     },
     {
       url: `${baseUrl}/rod-and-reel`,
-      lastModified: bookingImprovementsLastModified,
+      lastModified: charterImprovementsLastModified,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
@@ -36,9 +37,15 @@ export default function sitemap() {
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: bookingImprovementsLastModified,
+      lastModified: charterImprovementsLastModified,
       changeFrequency: 'monthly',
       priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/privacy`,
+      lastModified: charterImprovementsLastModified,
+      changeFrequency: 'yearly',
+      priority: 0.2,
     },
   ]
 }

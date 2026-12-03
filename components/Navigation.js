@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import styled from "styled-components";
 import { theme } from "@/lib/theme";
+import { trackBookingClick } from "@/lib/analytics";
 import HOTLogo from "../public/images/hooked-on-tails.png";
 
 const Nav = styled.nav`
@@ -195,7 +196,13 @@ export default function Navigation() {
               </NavLink>
             </li>
             <li>
-              <NavLink href="/contact" onClick={closeMenu}>
+              <NavLink
+                href="/contact?source=navigation-booking"
+                onClick={() => {
+                  trackBookingClick({ source: "navigation-booking" });
+                  closeMenu();
+                }}
+              >
                 Book Now
               </NavLink>
             </li>
