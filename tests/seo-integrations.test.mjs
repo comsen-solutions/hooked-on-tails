@@ -47,8 +47,8 @@ test("booking events queue valid gtag commands after configuration, without pers
   });
 
   const commands = window.dataLayer.map((entry) => Array.from(entry));
-  assert.deepEqual(commands.map((entry) => entry[0]), ["js", "set", "config", "event"]);
-  assert.equal(commands[1][1].page_referrer, "https://www.google.com");
+  assert.deepEqual(commands.map((entry) => entry[0]), ["set", "js", "config", "event"]);
+  assert.equal(commands[0][1].page_referrer, "https://www.google.com");
   assert.deepEqual(commands[2], ["config", "G-TEST123456", {
     send_page_view: false,
     allow_ad_personalization_signals: false,
@@ -61,6 +61,31 @@ test("booking events queue valid gtag commands after configuration, without pers
     trip_type: "bowfishing", guest_count: "4", lead_source: "direct",
   }]);
   assert.doesNotMatch(JSON.stringify(commands), /Private|private@|5551234567|2030-01-01/);
+});
+
+test("global collection defaults and safe context are available when the tag starts", () => {
+  browser();
+  const settings = {};
+  let automaticViews = 0;
+  let manualViews = 0;
+  window.gtag = (command, value) => {
+    if (command === "set") Object.assign(settings, value);
+    if (command === "js") {
+      // A connected destination may configure itself at startup, before config.
+      if (settings.send_page_view !== false) automaticViews++;
+      assert.equal(settings.allow_ad_personalization_signals, false);
+      assert.equal(settings.allow_google_signals, false);
+      assert.equal(settings.page_location, `${productionOrigin}/contact`);
+      assert.equal(settings.page_title, "Contact & Booking | Hooked on Tails");
+      assert.equal(settings.page_referrer, "https://www.google.com");
+    }
+    if (command === "event" && value === "page_view") manualViews++;
+  };
+
+  analytics.trackPageView("/contact");
+  analytics.trackPageView("/contact");
+  assert.equal(automaticViews, 0);
+  assert.equal(manualViews, 1);
 });
 
 test("missing or malformed GA4 ID does not create an orphan event queue", () => {
