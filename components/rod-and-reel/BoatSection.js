@@ -116,12 +116,14 @@ export default function BoatSection() {
       <BoatContent>
         <BoatImage>
           <img
-            src="/images/rod_reel_boat.jpg"
+            src="/images/rod_reel_boat-1200.webp"
+            srcSet="/images/rod_reel_boat-480.webp 480w, /images/rod_reel_boat-800.webp 800w, /images/rod_reel_boat-1200.webp 1200w"
+            sizes="(max-width: 768px) 90vw, (max-width: 1400px) calc(45vw - 1.5rem), 606px"
+            width="1200"
+            height="900"
+            loading="lazy"
+            decoding="async"
             alt="Captain John's center-console boat rigged for rod-and-reel fishing"
-            onError={(e) => {
-              console.error("Image failed to load:", e);
-              e.target.style.display = "none";
-            }}
           />
         </BoatImage>
         <BoatInfo>

@@ -4,13 +4,13 @@ import BookingForm from "@/components/contact/BookingForm";
 export const metadata = {
   title: "Contact & Booking | Hooked on Tails",
   description:
-    "Book your Louisiana fishing adventure with Captain John Styron. Rod & reel fishing, night bowfishing, and offshore trips available.",
+    "Request a New Orleans bowfishing or Hopedale fishing charter with Captain John Styron. Send your preferred date and guest count, or call 504-628-0232.",
   alternates: {
     canonical: '/contact',
   },
   openGraph: {
     title: 'Contact & Booking | Hooked on Tails',
-    description: 'Book your Louisiana fishing adventure with Captain John Styron. Rod & reel fishing, night bowfishing, and offshore trips available.',
+    description: 'Request a New Orleans bowfishing or Hopedale fishing charter. Share your preferred date, trip type, and guest count with Captain John Styron.',
     url: 'https://hookedontailsbowfishing.com/contact',
     images: ['/opengraph-image.jpg'],
   },

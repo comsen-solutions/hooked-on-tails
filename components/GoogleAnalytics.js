@@ -1,19 +1,22 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
-import { getGoogleAnalyticsId, trackPageView } from "@/lib/analytics";
+import { getGoogleAnalyticsId, isAnalyticsHost, trackPageView } from "@/lib/analytics";
 
-export default function GoogleAnalytics() {
-  const measurementId = getGoogleAnalyticsId();
+export default function GoogleAnalytics({ measurementId: configuredMeasurementId } = {}) {
+  const measurementId = getGoogleAnalyticsId(configuredMeasurementId);
   const pathname = usePathname();
+  const [allowedHost, setAllowedHost] = useState(false);
 
   useEffect(() => {
-    if (measurementId) trackPageView(pathname);
+    const allowed = isAnalyticsHost();
+    setAllowedHost(allowed);
+    if (measurementId && allowed) trackPageView(pathname, measurementId);
   }, [measurementId, pathname]);
 
-  if (!measurementId) return null;
+  if (!measurementId || !allowedHost) return null;
 
   return (
     <Script

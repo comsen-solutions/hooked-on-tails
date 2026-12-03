@@ -101,6 +101,21 @@ const ButtonGroup = styled.div`
   }
 `;
 
+const TripOffer = styled.p`
+  margin: 0 0 1.75rem;
+  padding-left: 1rem;
+  border-left: 3px solid ${theme.colors.primary.main};
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+
+  strong {
+    display: block;
+    color: #fff;
+    font-size: 1.2rem;
+  }
+`;
+
 const CtaButton = styled(Link)`
   display: inline-flex;
   justify-content: center;
@@ -182,14 +197,18 @@ export default function RodReelHero() {
     <HeroSection id="home">
       <HeroContent>
         <Copy>
-          <Eyebrow>Daytime inshore & offshore trips</Eyebrow>
+          <Eyebrow>Hopedale inshore & seasonal offshore trips</Eyebrow>
           <Title>New Orleans fishing charters</Title>
           <Description>
-            Fish Louisiana's coastal marshes for redfish and speckled trout, or
-            head offshore for red snapper when conditions allow. Captain John
-            provides the gear and local guidance for beginners, families, and
-            experienced anglers.
+            Fish the marshes around Hopedale and Lake Borgne for redfish and
+            speckled trout with Captain John. Gear and guidance are included
+            for beginners and experienced anglers. Seasonal offshore red
+            snapper trips are also available.
           </Description>
+          <TripOffer>
+            <strong>Inshore: $300 per person · 3–5 anglers</strong>
+            $900 minimum trip · about 5 hours on the water
+          </TripOffer>
           <ButtonGroup>
             <CtaButton
               href="/contact?trip=inshore&source=rod-reel-hero"
@@ -217,7 +236,7 @@ export default function RodReelHero() {
           </ButtonGroup>
           <TrustLine aria-label="Trip inclusions">
             <li>Rods, reels, bait & tackle</li>
-            <li>Fish cleaning available</li>
+            <li>Fish cleaning included</li>
             <li>No experience required</li>
           </TrustLine>
         </Copy>

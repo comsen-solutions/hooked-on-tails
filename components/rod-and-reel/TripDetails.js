@@ -108,13 +108,14 @@ export default function TripDetails() {
         <Intro>
           <div>
             <Eyebrow>Plan your day</Eyebrow>
-            <Title id="trip-details-title">A straightforward day on the water</Title>
+            <Title id="trip-details-title">Plan your Hopedale fishing trip</Title>
           </div>
           <IntroCopy>
             Captain John guides inshore trips through the Louisiana coastal
             marshes around Hopedale and Lake Borgne. Offshore red snapper trips
             head into deeper water when season, weather, and conditions allow.
-            Exact departure details are confirmed before your trip.
+            Captain John confirms your exact meeting location and departure
+            time before you travel to the launch.
           </IntroCopy>
         </Intro>
 
@@ -140,7 +141,8 @@ export default function TripDetails() {
             <DetailTitle>Built for your crew</DetailTitle>
             <DetailCopy>
               Inshore trips serve three to five anglers. Offshore trips serve
-              four to six. Smaller parties can ask about availability.
+              four to six. Share your guest count and preferred date so Captain
+              John can confirm the arrangements.
             </DetailCopy>
           </Detail>
         </DetailGrid>

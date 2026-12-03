@@ -114,12 +114,14 @@ export default function Experience() {
       <ExperienceContent>
         <ExperienceImage>
           <img
-            src="/images/fishing_experience.jpg"
+            src="/images/fishing_experience-1200.webp"
+            srcSet="/images/fishing_experience-480.webp 480w, /images/fishing_experience-800.webp 800w, /images/fishing_experience-1200.webp 1200w"
+            sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1400px) calc(45vw - 1.5rem), 606px"
+            width="1200"
+            height="900"
+            loading="lazy"
+            decoding="async"
             alt="Hooked on Tails guests gathered behind a table of fish after a Louisiana charter"
-            onError={(e) => {
-              console.error("Image failed to load:", e);
-              e.target.style.display = "none";
-            }}
           />
         </ExperienceImage>
         <ExperienceInfo>

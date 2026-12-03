@@ -18,14 +18,14 @@ import ReviewsSection from "@/components/ReviewsSection";
 export const metadata = {
   title: "New Orleans Fishing Charters | Hooked on Tails",
   description:
-    "Book a New Orleans fishing charter with Captain John Styron. Inshore redfish and speckled trout or seasonal offshore red snapper trips from Hopedale.",
+    "Fish Hopedale near New Orleans with Captain John. Inshore charters are $300 per person, $900 minimum, for about 5 hours. Gear and fish cleaning included.",
   alternates: {
     canonical: "/rod-and-reel",
   },
   openGraph: {
     title: "New Orleans Fishing Charters | Hooked on Tails",
     description:
-      "Daytime inshore and offshore fishing charters near New Orleans with Captain John Styron. Gear, bait, tackle, and fish cleaning provided.",
+      "Inshore fishing around Hopedale and Lake Borgne: $300 per person, 3–5 anglers, about 5 hours. Gear and fish cleaning included. Seasonal offshore trips also available.",
     url: "https://hookedontailsbowfishing.com/rod-and-reel",
   },
 };
@@ -35,7 +35,7 @@ export default function RodAndReelPage() {
     <>
       <RodReelServiceSchema />
       <RodReelFAQSchema />
-      <BreadcrumbSchema items={[{ name: "Rod & Reel Fishing Charter", url: "https://hookedontailsbowfishing.com/rod-and-reel" }]} />
+      <BreadcrumbSchema items={[{ name: "Fishing Charters", url: "https://hookedontailsbowfishing.com/rod-and-reel" }]} />
       <FloatingBookButton
         tripType="inshore"
         source="rod-reel-floating-button"
@@ -43,11 +43,11 @@ export default function RodAndReelPage() {
       />
       <main>
         <RodReelHero />
+        <Pricing />
         <TripDetails />
         <Experience />
         <BoatSection />
         <Species />
-        <Pricing />
         <RodReelHighlights />
         <ReviewsSection />
         <RodReelFAQ />

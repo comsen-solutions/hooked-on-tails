@@ -61,8 +61,14 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 
 ### Analytics and reviews
 
-The site supports Google Analytics 4 and Google Places reviews through
-environment variables:
+The production website uses GA4 stream `G-QT4RMVH55G` in the **Hooked on Tails
+Website** property (property ID `566982363`, account `418297999`). This is a
+public measurement identifier, not an API key. The default is configured in
+`app/layout.js`; `NEXT_PUBLIC_GOOGLE_ANALYTICS_ID` can override it.
+
+Analytics loads only on the production HTTPS hostname (including www).
+Localhost and Vercel preview deployments do not send analytics. Google Places
+credentials remain server-only environment variables:
 
 ```bash
 NEXT_PUBLIC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
@@ -80,10 +86,19 @@ addresses, phone numbers, requested dates, or message text:
 - `booking_request_submitted`
 - `booking_request_error`
 - `booking_phone_click`
+- `booking_email_click`
 
 Useful event parameters include `trip_type`, `link_source`, `lead_source`, and
-`guest_count`. Mark `booking_request_submitted` as a key event in GA4 after the
-measurement ID is configured.
+`guest_count`. Successful booking requests are the conversion to measure;
+phone and email clicks indicate intent, not completed bookings.
+
+Keep Enhanced Measurement disabled in this web stream: the app sends its own
+sanitized page views and booking events. Page locations exclude query strings,
+external referrers include only the origin, and internal navigation updates
+the referring page. Google signals and advertising personalization are disabled.
+Visitor information is explained at `/privacy`.
+
+Validation: `node --test tests/seo-integrations.test.mjs` and `npm run build`.
 
 ### 4. Build for Production
 

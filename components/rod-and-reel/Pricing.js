@@ -63,6 +63,7 @@ const PricingCards = styled.div`
 `;
 
 const PricingCard = styled.article`
+  scroll-margin-top: 6rem;
   display: flex;
   flex-direction: column;
   padding: 2.5rem;
@@ -174,7 +175,7 @@ const CardButton = styled(Link)`
   }
 `;
 
-const SmallPartyNote = styled.p`
+const BookingNote = styled.p`
   margin: 1.5rem 0 0;
   padding: 1rem 1.2rem;
   color: rgba(255, 255, 255, 0.8);
@@ -190,7 +191,7 @@ const SmallPartyNote = styled.p`
   }
 `;
 
-const SmallPartyLink = styled.a`
+const CaptainLink = styled.a`
   color: ${theme.colors.primary.main};
   font-weight: 750;
   text-decoration: underline;
@@ -232,19 +233,20 @@ export default function Pricing() {
         </Header>
 
         <PricingCards>
-          <PricingCard $featured>
-            <TripBadge>Inshore / most popular</TripBadge>
+          <PricingCard $featured id="inshore">
+            <TripBadge>Inshore / Hopedale & Lake Borgne</TripBadge>
             <CardTitle>Redfish & speckled trout</CardTitle>
             <TripTagline>Fish the marshes around Hopedale and Lake Borgne.</TripTagline>
             <Price>
               $300 <span>per person</span>
             </Price>
-            <AdditionalCost>Three-person minimum · up to five anglers</AdditionalCost>
+            <AdditionalCost>$900 for 3 · $1,200 for 4 · $1,500 for 5</AdditionalCost>
             <FeatureList>
               <li>About five hours on the water</li>
+              <li>Three-person minimum · up to five anglers</li>
               <li>Rods, reels, bait, and tackle provided</li>
               <li>Beginner and family friendly</li>
-              <li>Fish cleaning available</li>
+              <li>Fish cleaning included</li>
             </FeatureList>
             <CardButton
               $dark
@@ -260,19 +262,19 @@ export default function Pricing() {
             </CardButton>
           </PricingCard>
 
-          <PricingCard>
+          <PricingCard id="offshore">
             <TripBadge>Offshore / seasonal</TripBadge>
             <CardTitle>Red snapper</CardTitle>
             <TripTagline>Head into deeper water when the season and conditions allow.</TripTagline>
             <Price>
               $1,600 <span>for four</span>
             </Price>
-            <AdditionalCost>+$200 each additional person · up to six anglers</AdditionalCost>
+            <AdditionalCost>$1,800 for 5 · $2,000 for 6</AdditionalCost>
             <FeatureList>
               <li>Offshore trip targeting red snapper</li>
               <li>Rods, reels, bait, and tackle provided</li>
-              <li>Four-person minimum</li>
-              <li>Fish cleaning available</li>
+              <li>Four-person minimum · up to six anglers</li>
+              <li>Fish cleaning included</li>
             </FeatureList>
             <CardButton
               href="/contact?trip=offshore&source=rod-reel-pricing"
@@ -288,10 +290,10 @@ export default function Pricing() {
           </PricingCard>
         </PricingCards>
 
-        <SmallPartyNote>
-          Have one or two anglers? The published inshore rate has a three-person
-          minimum, but you can {" "}
-          <SmallPartyLink
+        <BookingNote>
+          Planning for one or two anglers? The published inshore rate has a
+          three-person minimum. {" "}
+          <CaptainLink
             href="tel:15046280232"
             onClick={() =>
               trackBookingClick({
@@ -301,10 +303,10 @@ export default function Pricing() {
               })
             }
           >
-            call Captain John
-          </SmallPartyLink>{" "}
-          to ask about availability and private-trip options.
-        </SmallPartyNote>
+            Call Captain John
+          </CaptainLink>{" "}
+          with your guest count and date to discuss options and confirm pricing.
+        </BookingNote>
 
         <Policy>
           <p>A deposit is required to hold your date. Larger groups can be accommodated with three to four boats.</p>
