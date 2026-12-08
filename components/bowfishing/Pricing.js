@@ -177,7 +177,7 @@ export default function Pricing() {
       </PricingCards>
 
       <Note>
-        <p><strong>Reserve your date:</strong> A $250 deposit is required.</p>
+        <p><strong>Reserve your date:</strong> A $275 deposit is required.</p>
         <p style={{ marginTop: "1rem" }}>
           <strong>More than 6 guests?</strong> Ask Captain John about coordinating
           a larger group across 3–4 boats and confirm availability before booking.
