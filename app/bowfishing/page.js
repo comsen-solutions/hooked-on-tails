@@ -13,7 +13,7 @@ import BowfishingCaptain from "@/components/bowfishing/BowfishingCaptain";
 import BowfishingFirstTrip from "@/components/bowfishing/BowfishingFirstTrip";
 import ReviewsSection from "@/components/ReviewsSection";
 
-const description = "New Orleans night bowfishing with Captain John: $250 per person, 4-person minimum, 4–4.5 hours. Gear, instruction and fish cleaning included. Ages 8+.";
+const description = "New Orleans night bowfishing with Captain John: $275 per person, 4-person minimum, 4–4.5 hours. Gear, instruction and fish cleaning included. Ages 8+.";
 
 export const metadata = {
   title: "New Orleans Bowfishing Charters | Night Trips from Hooked on Tails",

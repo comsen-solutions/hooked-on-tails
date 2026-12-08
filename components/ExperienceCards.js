@@ -257,10 +257,10 @@ export default function ExperienceCards() {
                 <FeatureTag>No Experience Needed</FeatureTag>
               </CardFeatures>
               <TripSummary>
-                <div><dt>Bowfishing rate</dt><dd>$250 per person</dd></div>
+                <div><dt>Bowfishing rate</dt><dd>$275 per person</dd></div>
                 <div><dt>Group size</dt><dd>4–6 guests</dd></div>
                 <div><dt>Time on the water</dt><dd>4–4.5 hours</dd></div>
-                <div><dt>Minimum trip</dt><dd>$1,000 for 4</dd></div>
+                <div><dt>Minimum trip</dt><dd>$1,100 for 4</dd></div>
               </TripSummary>
               <CardButton
                 href="/bowfishing"

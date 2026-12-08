@@ -446,7 +446,7 @@ export default function BookingForm({
                   Offshore - Red Snapper ($1,600/4 people)
                 </option>
                 <option value="bowfishing">
-                  Night Bowfishing ($250/person)
+                  Night Bowfishing ($275/person)
                 </option>
               </select>
             </FormGroup>

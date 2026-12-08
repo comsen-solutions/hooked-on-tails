@@ -131,11 +131,11 @@ export default function Pricing() {
       <PricingCards>
         <PricingCard>
           <h3>Per Person</h3>
-          <Price>$250</Price>
-          <p>$1,000 minimum trip total for 4 guests.</p>
+          <Price>$275</Price>
+          <p>$1,100 minimum trip total for 4 guests.</p>
           <ul>
             <li>4-person minimum · 6-person maximum</li>
-            <li>5 guests: $1,250 · 6 guests: $1,500</li>
+            <li>5 guests: $1,375 · 6 guests: $1,650</li>
             <li>All equipment included</li>
             <li>Fish cleaning service</li>
             <li>Full instruction</li>

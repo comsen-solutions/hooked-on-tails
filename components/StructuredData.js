@@ -38,8 +38,8 @@ export function LocalBusinessSchema() {
         "@type": "Offer",
         name: "Night Bowfishing Charter",
         description:
-          "Nighttime bowfishing near New Orleans. $250 per person, with a 4-person minimum ($1,000 minimum trip total) and 6-person maximum per boat. Equipment, instruction, and fish cleaning included.",
-        price: "250",
+          "Nighttime bowfishing near New Orleans. $275 per person, with a 4-person minimum ($1,100 minimum trip total) and 6-person maximum per boat. Equipment, instruction, and fish cleaning included.",
+        price: "275",
         priceCurrency: "USD",
         url: "https://hookedontailsbowfishing.com/bowfishing",
       },
@@ -79,7 +79,7 @@ export function BowfishingServiceSchema() {
     offers: [
       {
         "@type": "Offer",
-        price: "250",
+        price: "275",
         priceCurrency: "USD",
         description: "Per person. 4 person minimum, 6 person maximum. All equipment included.",
       },

@@ -178,14 +178,14 @@ export default function BowfishingHero() {
           and guidance you need for your first shot.
         </p>
         <TripSummary aria-label="Bowfishing trip at a glance">
-          <div><dt>Per person</dt><dd>$250</dd></div>
+          <div><dt>Per person</dt><dd>$275</dd></div>
           <div><dt>Group size</dt><dd>4–6 guests</dd></div>
           <div><dt>Trip duration</dt><dd>4–4.5 hours</dd></div>
           <div><dt>Welcome aboard</dt><dd>Ages 8+</dd></div>
         </TripSummary>
         <IncludedNote>
           Gear, instruction &amp; fish cleaning included.<br />
-          4-person minimum · $1,000 minimum trip total
+          4-person minimum · $1,100 minimum trip total
         </IncludedNote>
         <ButtonGroup>
           <CtaButton
